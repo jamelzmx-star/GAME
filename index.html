@@ -299,19 +299,31 @@
             color: var(--gold);
         }
 
-        /* ── MOBILE RESPONSIVE ── */
-        @media (max-width: 767px) {
-            #titulo { padding: 1rem .5rem .5rem; }
+        /* ── BOTONES PERSONAJE: imagen siempre flexible ── */
+        .btn-personaje-1,
+        .btn-personaje-2 {
+            aspect-ratio: unset;        /* quitamos el cuadrado fijo */
+            padding: 4px;
+            width: 100%;
+            min-height: 0;
+        }
+        .btn-personaje-1 img,
+        .btn-personaje-2 img {
+            width: 100%;
+            max-width: none;            /* que ocupe todo el botón */
+            height: auto;
+            display: block;
+        }
+
+        /* ── PORTRAIT MÓVIL (vertical) ── */
+        @media (max-width: 767px) and (orientation: portrait) {
+            #titulo { padding: 1rem .5rem .5rem; font-size: clamp(1.4rem, 6vw, 2rem); }
 
             #seleccion_jugadores { padding: .5rem; }
-
             .player-card { padding: 1rem; margin-bottom: .75rem; }
 
-            /* Stack battle layout vertically on mobile */
-            #seccion_batalla.mostrar-stats {
-                flex-direction: column !important;
-            }
-
+            /* Batalla: apilada */
+            #seccion_batalla.mostrar-stats { flex-direction: column !important; }
             #seccion_batalla .col-md-5 { width: 100% !important; max-width: 100%; }
             #seccion_batalla .col-md-2 {
                 width: 100% !important;
@@ -324,105 +336,113 @@
 
             .vs-text { font-size: 2rem; }
             .mt-4 { margin-top: .5rem !important; }
-
-            .botones-accion { grid-template-columns: 1fr 1fr; gap: .35rem; }
-
-            .personaje-imagen { max-height: 120px; }
-
+            .botones-accion { gap: .35rem; }
+            .personaje-imagen { max-height: 110px; }
             .stats-container { padding: 1rem; }
 
-            /* Selection grid on mobile */
             #seleccion_personaje1 .col-3,
             #seleccion_personaje2 .col-3 { padding: 3px; }
 
-            /* Reduce mini cloud sizes on mobile */
             .mini-cloud-1 { width: 60px; height: 34px; }
             .mini-cloud-2 { width: 50px; height: 28px; }
-            .mini-cloud-3 { display: none; }
-            .mini-cloud-4 { display: none; }
+            .mini-cloud-3, .mini-cloud-4 { display: none; }
         }
 
-        @media (max-width: 400px) {
-            .btn-accion { font-size: .72rem; padding: .4rem .3rem; min-height: 48px; }
-            .btn-accion small { font-size: .56rem; }
-        }
+        /* ── LANDSCAPE MÓVIL (horizontal) ── */
+        @media (max-height: 520px) and (orientation: landscape) {
 
-        /* ── LANDSCAPE MÓVIL ── */
-        @media (max-height: 500px) and (orientation: landscape) {
-            /* Ocultar título para ganar espacio vertical */
+            /* Sin título — se necesita espacio vertical */
             #titulo { display: none; }
 
-            /* Batalla: fila horizontal igual que desktop */
+            /* ── SELECCIÓN: dos columnas lado a lado ── */
+            #seleccion_jugadores {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: flex-start;
+                gap: .4rem;
+                padding: .3rem .4rem;
+                overflow-y: auto;
+                max-height: 100dvh;
+            }
+            #seleccion_jugadores > .col-12 {
+                width: 50% !important;
+                max-width: 50%;
+                flex: 0 0 50%;
+            }
+            .player-card { padding: .5rem .7rem; margin-bottom: 0; }
+            .player-label { font-size: .95rem; margin-bottom: .3rem; letter-spacing: 2px; }
+            .form-control { padding: .25rem .45rem; font-size: .78rem; margin-bottom: .35rem !important; }
+
+            /* Cuadrícula de personajes: 5 en una fila */
+            #seleccion_personaje1,
+            #seleccion_personaje2 { display: flex !important; flex-wrap: nowrap !important; gap: 3px; margin-bottom: .35rem; }
+            #seleccion_personaje1 .col-3,
+            #seleccion_personaje2 .col-3 {
+                width: 20% !important; max-width: 20%; flex: 0 0 20%;
+                padding: 1px;
+            }
+
+            .btn-ready-p1, .btn-ready-p2 { padding: .3rem; font-size: .85rem; margin-top: .3rem; }
+
+            /* ── BATALLA: fila horizontal ── */
             #seccion_batalla.mostrar-stats {
                 flex-direction: row !important;
-                align-items: flex-start;
+                align-items: stretch;
                 flex-wrap: nowrap;
-                overflow-x: hidden;
+                padding: .25rem .3rem;
+                gap: .25rem;
+                overflow-y: auto;
+                max-height: 100dvh;
             }
 
+            /* Jugadores: 44% cada uno, VS: 12% centro */
             #seccion_batalla .col-md-5 {
-                width: 44% !important;
-                max-width: 44%;
-                flex: 0 0 44%;
+                width: 44% !important; max-width: 44%; flex: 0 0 44%;
             }
-
             #seccion_batalla .col-md-2 {
-                width: 12% !important;
-                max-width: 12%;
-                flex: 0 0 12%;
+                width: 12% !important; max-width: 12%; flex: 0 0 12%;
                 display: flex !important;
                 flex-direction: column !important;
                 align-items: center !important;
                 justify-content: center !important;
                 padding: 0 !important;
-                gap: .4rem;
+                gap: .3rem;
             }
 
-            /* Compactar stats */
-            .stats-container { padding: .5rem .6rem; }
+            /* Stats compactos */
+            .stats-container { padding: .4rem .5rem; border-radius: 12px; }
+            .personaje-nombre { font-size: .9rem; margin-bottom: 0; letter-spacing: 1px; }
+            .username-display { font-size: .7rem; margin-bottom: .2rem; }
+            .divider-p1, .divider-p2 { margin: .2rem 0; }
 
-            .personaje-nombre { font-size: 1rem; margin-bottom: 0; }
-            .username-display { font-size: .75rem; margin-bottom: .3rem; }
+            /* Imagen del personaje: pequeña pero visible */
+            .personaje-imagen {
+                display: block !important;
+                max-height: 60px;
+                margin: .2rem auto;
+            }
 
-            /* Ocultar imagen del personaje en batalla (ahorra mucho espacio) */
-            .personaje-imagen { display: none; }
+            /* Barras delgadas */
+            .progress { height: 9px !important; margin-bottom: .2rem; }
+            .progress-bar { font-size: .5rem; }
+            .stat-label { font-size: .6rem; margin-bottom: .05rem; }
 
-            /* Barras más delgadas */
-            .progress { height: 10px !important; margin-bottom: .25rem; }
-            .progress-bar { font-size: .55rem; }
-            .stat-label { font-size: .65rem; margin-bottom: .1rem; }
-            .divider-p1, .divider-p2 { margin: .25rem 0; }
-
-            /* Botones más compactos */
-            .botones-accion { gap: .25rem; margin-top: .4rem; }
-            .btn-accion { font-size: .65rem; padding: .3rem .25rem; min-height: 40px; }
-            .btn-accion small { font-size: .55rem; }
+            /* Botones 2x2 compactos */
+            .botones-accion { gap: .2rem; margin-top: .3rem; }
+            .btn-accion { font-size: .6rem; padding: .25rem .2rem; min-height: 36px; border-radius: 7px; }
+            .btn-accion small { font-size: .5rem; }
 
             /* VS centro */
-            .vs-text { font-size: 1.4rem; }
-            #turno-indicator { font-size: .7rem; }
-            .victory-badge { font-size: .8rem; padding: 3px 10px; }
-            .mt-3 { margin-top: .25rem !important; }
-            .pb-4 { padding-bottom: .5rem !important; }
-            .g-3 { --bs-gutter-x: .5rem; --bs-gutter-y: .5rem; }
+            .vs-text { font-size: 1.2rem; }
+            #turno-indicator { font-size: .6rem; line-height: 1.2; text-align: center; }
+            .victory-badge { font-size: .7rem; padding: 2px 8px; }
 
-            /* Selección de personajes en landscape: dos columnas lado a lado */
-            #seleccion_jugadores {
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                gap: .5rem;
-                padding: .25rem .5rem;
-            }
-            #seleccion_jugadores > .col-12 {
-                width: 50% !important;
-                max-width: 50%;
-            }
-            .player-card { padding: .6rem; }
-            .player-label { font-size: 1rem; margin-bottom: .4rem; }
-            .form-control { padding: .3rem .5rem; font-size: .8rem; margin-bottom: .4rem !important; }
-            #seleccion_personaje1 .col-3,
-            #seleccion_personaje2 .col-3 { padding: 2px; }
-            .btn-ready-p1, .btn-ready-p2 { padding: .4rem; font-size: .9rem; margin-top: .4rem; }
+            /* Quitar márgenes extra */
+            .mt-3, .mt-4 { margin-top: .2rem !important; }
+            .pb-4 { padding-bottom: .3rem !important; }
+            .g-3 { --bs-gutter-x: .3rem; --bs-gutter-y: .3rem; }
+
+            .mini-cloud-3, .mini-cloud-4 { display: none; }
         }
 
         /* Turn highlight */
@@ -675,7 +695,7 @@
                       ki:      { img:'./public/img/Veguito/energia.png',msj:'¡Poder del Saiyan fusionado!',         color:'#b45309' } },
         "Veguetta": { basico:  { img:'./public/img/Veguetta/basico.png',msj:'¡Insecto miserable!',                  color:'#dc2626' },
                       especial:{ img:'./public/img/Veguetta/especial.png',msj:'¡Big Bang Attack!',                  color:'#b91c1c' },
-                      semilla: { img:'./public/img/Veguetta/curacion.png', msj:'¡No te librarás de mí!',              color:'#fca5a5' },
+                      semilla: { img:'./public/img/Veguetta/curar.png', msj:'¡No te librarás de mí!',              color:'#fca5a5' },
                       ki:      { img:'./public/img/Veguetta/energia.png',msj:'¡Poder del príncipe Saiyan!',        color:'#991b1b' } },
         "Trunks":   { basico:  { img:'./public/img/Trunks/basico.png',  msj:'¡Espada del futuro!',                  color:'#3b82f6' },
                       especial:{ img:'./public/img/Trunks/especial.png',msj:'¡Burning Attack!',                     color:'#2563eb' },
