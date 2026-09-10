@@ -347,6 +347,84 @@
             .btn-accion small { font-size: .56rem; }
         }
 
+        /* ── LANDSCAPE MÓVIL ── */
+        @media (max-height: 500px) and (orientation: landscape) {
+            /* Ocultar título para ganar espacio vertical */
+            #titulo { display: none; }
+
+            /* Batalla: fila horizontal igual que desktop */
+            #seccion_batalla.mostrar-stats {
+                flex-direction: row !important;
+                align-items: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: hidden;
+            }
+
+            #seccion_batalla .col-md-5 {
+                width: 44% !important;
+                max-width: 44%;
+                flex: 0 0 44%;
+            }
+
+            #seccion_batalla .col-md-2 {
+                width: 12% !important;
+                max-width: 12%;
+                flex: 0 0 12%;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                padding: 0 !important;
+                gap: .4rem;
+            }
+
+            /* Compactar stats */
+            .stats-container { padding: .5rem .6rem; }
+
+            .personaje-nombre { font-size: 1rem; margin-bottom: 0; }
+            .username-display { font-size: .75rem; margin-bottom: .3rem; }
+
+            /* Ocultar imagen del personaje en batalla (ahorra mucho espacio) */
+            .personaje-imagen { display: none; }
+
+            /* Barras más delgadas */
+            .progress { height: 10px !important; margin-bottom: .25rem; }
+            .progress-bar { font-size: .55rem; }
+            .stat-label { font-size: .65rem; margin-bottom: .1rem; }
+            .divider-p1, .divider-p2 { margin: .25rem 0; }
+
+            /* Botones más compactos */
+            .botones-accion { gap: .25rem; margin-top: .4rem; }
+            .btn-accion { font-size: .65rem; padding: .3rem .25rem; min-height: 40px; }
+            .btn-accion small { font-size: .55rem; }
+
+            /* VS centro */
+            .vs-text { font-size: 1.4rem; }
+            #turno-indicator { font-size: .7rem; }
+            .victory-badge { font-size: .8rem; padding: 3px 10px; }
+            .mt-3 { margin-top: .25rem !important; }
+            .pb-4 { padding-bottom: .5rem !important; }
+            .g-3 { --bs-gutter-x: .5rem; --bs-gutter-y: .5rem; }
+
+            /* Selección de personajes en landscape: dos columnas lado a lado */
+            #seleccion_jugadores {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                gap: .5rem;
+                padding: .25rem .5rem;
+            }
+            #seleccion_jugadores > .col-12 {
+                width: 50% !important;
+                max-width: 50%;
+            }
+            .player-card { padding: .6rem; }
+            .player-label { font-size: 1rem; margin-bottom: .4rem; }
+            .form-control { padding: .3rem .5rem; font-size: .8rem; margin-bottom: .4rem !important; }
+            #seleccion_personaje1 .col-3,
+            #seleccion_personaje2 .col-3 { padding: 2px; }
+            .btn-ready-p1, .btn-ready-p2 { padding: .4rem; font-size: .9rem; margin-top: .4rem; }
+        }
+
         /* Turn highlight */
         .my-turn { box-shadow: 0 0 25px rgba(255,215,0,0.5) !important; }
         .not-my-turn { opacity: 0.75; }
@@ -597,7 +675,7 @@
                       ki:      { img:'./public/img/Veguito/energia.png',msj:'¡Poder del Saiyan fusionado!',         color:'#b45309' } },
         "Veguetta": { basico:  { img:'./public/img/Veguetta/basico.png',msj:'¡Insecto miserable!',                  color:'#dc2626' },
                       especial:{ img:'./public/img/Veguetta/especial.png',msj:'¡Big Bang Attack!',                  color:'#b91c1c' },
-                      semilla: { img:'./public/img/Veguetta/curar.png', msj:'¡No te librarás de mí!',              color:'#fca5a5' },
+                      semilla: { img:'./public/img/Veguetta/curacion.png', msj:'¡No te librarás de mí!',              color:'#fca5a5' },
                       ki:      { img:'./public/img/Veguetta/energia.png',msj:'¡Poder del príncipe Saiyan!',        color:'#991b1b' } },
         "Trunks":   { basico:  { img:'./public/img/Trunks/basico.png',  msj:'¡Espada del futuro!',                  color:'#3b82f6' },
                       especial:{ img:'./public/img/Trunks/especial.png',msj:'¡Burning Attack!',                     color:'#2563eb' },
